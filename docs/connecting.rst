@@ -157,13 +157,13 @@ Connect to rhpc with Windows Powershell (necessary for PyCharm Remote Deployment
    Run as **administrator** the **Windows command prompt or Windows Powershell. Do not use Ubuntu or WSL.** Windows cmd and WSL need to make separate ssh connections to the server. Pycharm remote deployment on Windows is only possible through the ssh connection made by the Windows cmd to the remote server.
 
 #. 
-   Ideally, make sure that the folder **C:\Users\\ *username*\ /.ssh/** is empty to avoid any conflicts. (rm * )
+   Ideally, make sure that the folder ``C:\Users\<username>\.ssh`` is empty to avoid any conflicts. (rm * )
 
 #. 
    Type ``ssh-keygen`` or ``ssh-keygen -t rsa -b 4096 -C "USERNAME@rhpc.nki.nl"``
 
 #. 
-   Press enter to save your ssh private and public ssh keys in folder **C:\Users\\ *username*\ /.ssh/.**
+   Press enter to save your ssh private and public ssh keys in folder ``C:\Users\<username>\.ssh``.
 
 #. 
     You’ll be asked to \ **enter a passphrase.**\  Hit \ **Enter**\  to skip this step.

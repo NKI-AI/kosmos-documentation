@@ -21,7 +21,7 @@ Data storage
      - Backup
      - Accessibility
      - Remarks
-   * - \\image-storage\group Teuwen
+   * - ``\\image-storage\group Teuwen``
      - 50TB
      - Servicedesk (webform)
      - Daily incremental 
