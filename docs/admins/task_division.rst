@@ -2,6 +2,35 @@ Task division
 ================
 This page describes tasks for RHPC administrators and the people responsible for them.
 
+Roles
+-----
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Role
+   * - Andrea
+     - Data management, directories/QoS requests, Ansible
+   * - Daan
+     - ACL, Ansible duties
+   * - George
+     - AI for Oncology representative, account creations, directories/QoS requests
+   * - Jonas
+     - Head of facility
+   * - Joren
+     - DeepOps/Ansible main cluster setup
+   * - Kevin
+     - Radiology representative
+   * - Kosmas
+     - Cluster performance/updates, bug fixing, Ansible
+   * - Razvan
+     - Data management
+   * - Tim
+     - Cluster performance/updates, bug fixing, Ansible
+   * - Vanessa
+     - ZFS snapshot management
+
 QoS Administration
 ------------------
 
@@ -9,22 +38,16 @@ QoS Administration
 are reasonable. Then changing the QoS settings accordingly and setting a reminder to
 revert it.
 
-**People responsible:** Lishan, Tianyu and Samuele
-
 Project/home/data folder administration
 ---------------------------------------
 
 **Task:** Monitoring storage space allocation in project/home/data folders and snapshot
 management.
 
-**People responsible:** Vanessa and Marek
-
 Tape backups
 ------------
 
 **Task:** Monitoring tape backups and ensuring that they are running correctly.
-
-**People responsible:** Joren and Marek
 
 Slurm quirk/crash investigations
 --------------------------------
@@ -34,14 +57,10 @@ Slurm quirk/crash investigations
     a. kill task failed
     b. Jobs on nearly-full machines not getting allocated
 
-**People responsible:** No one assigned yet
-
 Minor ansible tasks
 -------------------
 
 **Task:** Minor ansible tasks.
-
-**People responsible:** Marek and Joren
 
 Patch Monday tasks
 -------------------
@@ -56,25 +75,17 @@ Patch Monday tasks
     f. Iptables
 
 
-**People responsible:** Eduardo and Vanessa
-
 GPU utilization monitoring
 --------------------------
 
 **Task:** Monitoring GPU utilization and contacting users upon suboptimal usage.
-
-**People responsible:** Tianyu and Joren
 
 Documentation updates
 ----------------------
 
 **Task:** Updating documentation when necessary.
 
-**People responsible:** Iris
-
 DeepOps upstream merge
 ----------------------
 
 **Task:** DeepOps upstream merge and testing.
-
-**People responsible:** Joren & rest

@@ -28,4 +28,4 @@ The process of creating tape backups is as follows:
 4. Verify with Ameer that the data has been written to tape.
 
 
-Contact person and responsible for doing tape backups is Marek Oerlemans, reachable via nki-ai slack, teams or email.
+For questions about the tape backups, contact the admins: `rhpc-admin@nki.nl <mailto:rhpc-admin@nki.nl>`_.
