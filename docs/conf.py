@@ -22,7 +22,7 @@ copyright = '2022, AI for Oncology'
 author = 'AI for Oncology'
 
 # The full version, including alpha/beta/rc tags
-release = 'v1.0'
+release = 'v1.1'
 
 
 # -- General configuration ---------------------------------------------------
