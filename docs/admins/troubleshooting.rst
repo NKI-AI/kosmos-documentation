@@ -21,7 +21,8 @@ that the logfile storage is full.
 
     sbatch: error: Batch job submission failed: I/O error writing script/environment to file
 
-You can fix this by using ``rsync`` to copy all logs to ``/mnt/archive/logs``
+You can fix this by using ``rsync`` to copy all logs to a new folder in
+``/mnt/kronos/data_public/slurm_backup``, where the Slurm backups are kept,
 and subsequently deleting all logs on atlas except for today.
 
 Node in drain

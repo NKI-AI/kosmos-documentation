@@ -2,7 +2,7 @@
 Creating and managing storage (home, project, and data)
 =======================================================
 
-This guide provides instructions to **create, manage, and control access** to storage directories across ``/home``, ``/mnt/rhea/projects``, and ``/data`` using the provided admin scripts.
+This guide provides instructions to **create, manage, and control access** to storage directories across ``/home``, ``/mnt/rhea/projects``, and the data folders using the provided admin scripts.
 
 Each script handles both **directory structure setup** and **access permissions using ACLs**, ensuring compliance with RHPC data management policies. All scripts use a centralized ACL management system for consistency and reliability.
 
@@ -16,11 +16,12 @@ Use the correct node depending on the type of storage:
 
   - Home directories (``/home``)
   - Project directories (``/mnt/rhea/projects``)
+  - Data directories in ``/mnt/rhea/data_public`` and ``/mnt/rhea/data_private``
   - ACL modifications for home or project folders
 
 - **Run on kronos** for:
 
-  - Data directories (``/data``)
+  - Data directories of the groups (``/data/groups``)
   - ACL modifications for archive/derived folders
 
 ---------------------------
@@ -140,9 +141,12 @@ Deletes a ZFS project dataset from `/project-pool/projects/`.
 Creating data directories
 =========================
 
-Creates paired `archive/` and `derived/` directories under `/data-pool/groups/`, either private or public.
+Creates the directory for a dataset, either private or public. The result depends on the server:
 
-**Run on:** `kronos`
+- On ``rhea``: a single directory in ``/project-pool/data_private``, or in ``/project-pool/data_public`` with ``-p``. The cluster mounts these as ``/mnt/rhea/data_private`` and ``/mnt/rhea/data_public``.
+- On ``kronos``: paired ``archive/`` and ``derived/`` directories under ``/data-pool/groups/``.
+
+**Run on:** ``rhea`` or ``kronos``
 
 **Usage:**
 
@@ -154,7 +158,7 @@ To create a new data directory with the appropriate permissions and ACLs, use:
 
 .. warning::
 
-   ``/data-pool/groups/public`` is no longer mounted on the cluster: public datasets are now in ``/data-pool/data_public``. Check with ``create-data-dir --help`` where the script puts a public dataset before you use ``-p``.
+   Create public datasets on ``rhea``. On ``kronos``, ``-p`` still uses ``/data-pool/groups/public``, which is no longer mounted on the cluster, so users cannot see a dataset that you create there.
 
 **Options:**
 
@@ -173,9 +177,9 @@ To create a new data directory with the appropriate permissions and ACLs, use:
 +----------------------------------+-----------+--------------------------------------------------------------+
 | :code:`-m`, :code:`--mask`       | No        | Default permission mask                                      |
 +----------------------------------+-----------+--------------------------------------------------------------+
-| :code:`-p`, :code:`--public`     | No        | Place directories under public instead of group subfolder    |
+| :code:`-p`, :code:`--public`     | No        | Create a public dataset (run this on rhea, see the warning)  |
 +----------------------------------+-----------+--------------------------------------------------------------+
-| :code:`-s`, :code:`--subdir`     | No        | Subdirectory to create between group and directory name      |
+| :code:`-s`, :code:`--subdir`     | No        | Subdirectory to insert before the directory name             |
 +----------------------------------+-----------+--------------------------------------------------------------+
 | :code:`-h`, :code:`--help`       | No        | Show help message and exit                                   |
 +----------------------------------+-----------+--------------------------------------------------------------+
@@ -227,7 +231,7 @@ Create a directory with subdirectories (two methods):
     sudo create-data-dir -u alice -g radiology -d lung-study -s projects
     sudo create-data-dir -u alice -g radiology -d projects/lung-study
 
-Create a public directory:
+Create a public directory (on ``rhea``):
 
 ::
 
