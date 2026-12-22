@@ -125,28 +125,12 @@ Ubuntu/WSL/MacOS: Configure direct RHPC shortcuts
      HostName herakles
      User <enter your RHPC username>
 
-   Host mariecurie
-     HostName mariecurie
-     User <enter your RHPC username>
-
    Host alanturing
      HostName alanturing
      User <enter your RHPC username>
 
    Host hamilton
      HostName hamilton
-     User <enter your RHPC username>
-
-   Host carlos
-     HostName carlos
-     User <enter your RHPC username>
-
-   Host plato
-     HostName plato
-     User <enter your RHPC username>
-
-   Host schrodinger
-     HostName schrodinger
      User <enter your RHPC username>
 
    Host roentgen
@@ -159,7 +143,7 @@ Ubuntu/WSL/MacOS: Configure direct RHPC shortcuts
 
 4. Also give proper permissions to your RSA key with ``chmod 600 ~/.ssh/id_rsa`` and ``chmod 600 ~/.ssh/id_rsa.pub``.
 
-With the VPN connected you can now reach any machine directly, e.g. ``ssh kosmos`` or ``ssh galileo``. PyCharm remote deployment keeps working with this configuration.
+With the VPN connected you can now reach the login node with ``ssh kosmos``. The other nodes let you in only while you have a job running there, e.g. ``ssh galileo`` during a job on galileo. PyCharm remote deployment keeps working with this configuration.
 
 Connect to rhpc with Windows Powershell (necessary for PyCharm Remote Deployment):
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -277,10 +261,6 @@ Windows Powershell: Configure direct RHPC shortcuts
         User <username>
         HostName herakles
 
-      Host mariecurie
-        User <username>
-        HostName mariecurie
-
       Host alanturing
         User <username>
         HostName alanturing
@@ -288,18 +268,6 @@ Windows Powershell: Configure direct RHPC shortcuts
       Host hamilton
         User <username>
         HostName hamilton
-
-      Host carlos
-        User <username>
-        HostName carlos
-
-      Host plato
-        User <username>
-        HostName plato
-
-      Host schrodinger
-        User <username>
-        HostName schrodinger
 
       Host roentgen
         User <username>

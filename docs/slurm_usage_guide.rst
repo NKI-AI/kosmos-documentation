@@ -13,7 +13,7 @@ Slurm is an open-source job scheduling system for Linux clusters, most frequentl
 
 Slurm is deployed on Kosmos, this means that a slurm daemon should be running on each compute system. Users do not log directly into each compute system to do their work. Instead, they execute slurm commands (ex: ``srun``\ , ``sinfo``\ , ``scancel``\ , ``scontrol``\ , etc) from a slurm login node. These commands communicate with the slurmd daemons on each host to perform work.
 
-The control node is ``kosmos``. You should login to this node to run any job. Only when a job is running, you can login to the compute nodes, but this shouldn’t be necessary.
+The login node is ``kosmos``. You should login to this node to run any job. Only when a job is running, you can login to the compute nodes, but this shouldn’t be necessary.
 
 
 Node Partition and GPU Configuration
@@ -27,48 +27,49 @@ The following table provides a summary of the node partitions and their correspo
 +--------------+-------------+---------------------------------+------+------+---------+
 | a100         | eudoxus     | NVIDIA A100 80GB                | 128  | 8    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | aristarchus | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
+| h100         | herakles    | NVIDIA H100 80GB                | 192  | 8    | 1470    |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | galileo     | NVIDIA RTX A6000 48GB           | 128  | 8    | 490     |
+| a6000        | aristarchus | NVIDIA RTX A6000 48GB           | 128  | 5    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | ptolemaeus  | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
+| a6000        | galileo     | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
++--------------+-------------+---------------------------------+------+------+---------+
+| a6000        | ptolemaeus  | NVIDIA RTX A6000 48GB           | 128  | 7    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
 | cpu          | gaia        | \-                              | 256  | \-   | 490     |
-+--------------+-------------+---------------------------------+------+------+---------+
-| p6000        | mariecurie  | NVIDIA Quadro P6000 24GB        | 40   | 4    | 122     |
 +--------------+-------------+---------------------------------+------+------+---------+
 | rtx2080ti    | alanturing  | NVIDIA GeForce RTX 2080 Ti 11GB | 40   | 8    | 489     |
 +--------------+-------------+---------------------------------+------+------+---------+
 | rtx2080ti    | hamilton    | NVIDIA GeForce RTX 2080 Ti 11GB | 40   | 8    | 244     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | carlos      | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 91      |
-+--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | plato       | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 122     |
-+--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | schrodinger | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 91      |
-+--------------+-------------+---------------------------------+------+------+---------+
 | rtx8000      | roentgen    | NVIDIA Quadro RTX 8000 48GB     | 40   | 4    | 244     |
 +--------------+-------------+---------------------------------+------+------+---------+
+
+The table shows the GPUs that were in service in December 2026; broken cards are left out. ``nodestat -g`` shows the current numbers.
 
 SLURM QoS Specifications for Our Cluster
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 .. _slurm-qos-options:
 
-If you encounter errors upon launching new jobs with an invalid QoS specification, add the following options to your `srun` command:
+If you encounter errors upon launching new jobs with an invalid QoS specification, add the following options to your ``srun`` command:
 
-+---------------------+---------------------+-----------------+
-| Partition           | QoS Specification   | Maximum GPUs    |
-+=====================+=====================+=================+
-| A6000 and rtx8000   | --qos=a6000_qos     | 2               |
-+---------------------+---------------------+-----------------+
-| A100                | --qos=a100_qos      | 2               |
-+---------------------+---------------------+-----------------+
-| All Other Partitions| --qos=rtx_qos       | 4               |
-+---------------------+---------------------+-----------------+
++---------------------+-----------------------+------------------------------+
+| Partition           | QoS Specification     | Maximum per user             |
++=====================+=======================+==============================+
+| A6000 and rtx8000   | ``--qos=a6000_qos``   | 2 GPUs                       |
++---------------------+-----------------------+------------------------------+
+| rtx2080ti           | ``--qos=rtx_qos``     | 4 GPUs                       |
++---------------------+-----------------------+------------------------------+
+| cpu                 | ``--qos=cpu_qos``     | 32 CPUs and 64GB of memory   |
++---------------------+-----------------------+------------------------------+
+| A100                | ``--qos=a100_qos``    | 2 GPUs                       |
++---------------------+-----------------------+------------------------------+
+| H100                | ``--qos=h100_qos``    | 1 GPU                        |
++---------------------+-----------------------+------------------------------+
 
-For the A6000 and rtx8000 partitions (both are 48GB GPUs), use the `--qos=a6000_qos` option, which allows a maximum of 2 GPUs.
-Similarly, for the A100 partition, use `--qos=a100_qos` with a maximum of 2 GPUs.
-For all other partitions, including RTX, use `--qos=rtx_qos` and a maximum of 4 GPUs.
+The maximum counts for all your running jobs together.
+
+The A100 and H100 partitions need a QoS that you do not have by default. See :doc:`requests` for how to ask for one,
+and the :ref:`FAQ<faq>` for how to see which ones you have.
 
 These QoS specifications ensure that your jobs are properly assigned to the appropriate partitions with the correct
 number of GPUs.
@@ -98,11 +99,12 @@ The following is a list of commonly used SLURM arguments for job submissions:
 - ``--cpus-per-task=<num>``:
     Specifies the number of CPUs to allocate per task.
 - ``--gpus=<resource>``:
-    Specifies GPUs number. This cannot be higher than the specific `--qos` configuration.
+    Specifies GPUs number. This cannot be higher than the specific ``--qos`` configuration.
 - ``--mem=<memory>``:
     Specifies the memory requirement for the job.
 - ``--time=<time>``:
-    Specifies the maximum run time for the job. Note that in our cluster the maximum allowed time can be 7:00:00 days.
+    Specifies the maximum run time for the job. The maximum is 7 days (``7-00:00:00``) on the
+    GPU partitions and 30 days on the ``cpu`` partition. Without this option your job is stopped after 1 hour.
     You can contact a system admin for an increase if necessary.
 - ``--output=<file>``:
     Specifies the file to which the standard output will be written.
@@ -116,7 +118,7 @@ The following is a list of commonly used SLURM arguments for job submissions:
     For advice on qos specifications, refer to :ref:`SLURM QoS Specifications for Our Cluster<slurm-qos-options>`
 
 
-Consult your system's admins or documentation guides for issued with your SLURM configuration.
+Consult your system's admins or documentation guides for issues with your SLURM configuration.
 
 SLURM Job Submission Commands
 -----------------------------
@@ -207,17 +209,14 @@ To find information about the cluster and available resources, SSH to the SLURM 
 .. code-block:: bash
 
    <user>@kosmos:~$ sinfo
-   PARTITION      AVAIL  TIMELIMIT     NODES  STATE     NODELIST
-   a6000             up   7-00:00:00        2    mix     aristarchus,galileo
-   a6000             up   7-00:00:00        1  alloc     ptolemaeus
-   rtx2080ti_sm*     up  14-00:00:00        1    mix     plato
-   rtx2080ti_sm*     up  14-00:00:00        2   idle     carlos,schrodinger
-   a100              up   7-00:00:00        2    mix     euctemon,eudoxus
-   rtx2080ti         up   7-00:00:00        2    mix     alanturing,hamilton
-   rtx8000           up   7-00:00:00        1    mix     roentgen
-   p6000             up   7-00:00:00        1    mix     mariecurie
-   cpu               up  30-00:00:00        1    mix     gaia
-   gpu               down   7-00:00:00       1    mix     notus
+   PARTITION  AVAIL     TIMELIMIT  NODES  STATE  NODELIST
+   a100          up    7-00:00:00      2    mix  euctemon,eudoxus
+   h100          up    7-00:00:00      1    mix  herakles
+   a6000         up    7-00:00:00      2    mix  aristarchus,ptolemaeus
+   a6000         up    7-00:00:00      1  alloc  galileo
+   rtx2080ti*    up    7-00:00:00      2    mix  alanturing,hamilton
+   rtx8000       up    7-00:00:00      1   idle  roentgen
+   cpu           up   30-00:00:00      1    mix  gaia
 
 The state of each node can vary between `mix`, `alloc`, `idle`, and `down`.
 
@@ -237,9 +236,10 @@ The state of each node can vary between `mix`, `alloc`, `idle`, and `down`.
 The state of each node can have the following meanings:
 
 - `mix`:
-    Nodes that are available for job allocation.
+    Nodes where some of the CPUs are in use and others are free.
+    All GPUs can still be taken: ``nodestat`` shows how many are free.
 - `alloc`:
-    Nodes that have been allocated to a job and are currently in use.
+    Nodes where all CPUs are in use.
 - `idle`:
     Nodes that are idle and available for job allocation but currently not in use.
 - `down`:
@@ -353,7 +353,7 @@ To cancel a job, use the ``squeue`` command to look up the JOBID and the ``scanc
 Finding job or node information with ``scontrol``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-To see the status of a node or job and its resources run the ``scontrol`` command followed by either ``job <jobid>`` or ``node <nodename`` 
+To see the status of a node or job and its resources run the ``scontrol`` command followed by either ``job <jobid>`` or ``node <nodename>``.
 
 
 .. code-block:: bash
@@ -411,7 +411,7 @@ Usage of ``nodestat``
 
 .. code-block:: bash
 
-    nodestat [-h] [-j] [-m] [-q] [-t]
+    nodestat [-h] [-j] [-m] [-q] [-t] [-r RESERVATION] [-g]
 
 Options of ``nodestat``
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -431,6 +431,12 @@ Options of ``nodestat``
 - ``-t, --total``:
     Shows the total resources available on the cluster. This option displays information about the overall resources,
     such as the total number of nodes, CPU cores, and memory available in the cluster.
+
+- ``-r, --reservation RESERVATION``:
+    Shows the resources inside a reservation.
+
+- ``-g, --gpu``:
+    Shows only the GPU nodes, with the number of free GPUs per type.
 
 
 Additional Resources

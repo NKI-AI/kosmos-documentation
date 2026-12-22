@@ -9,7 +9,7 @@ The AI for Oncology group has a compute cluster in the NKI data center named Kos
 Resource sharing
 ================
 
-In a typical setting, multiple users will use the same server simultaneously. Therefore, consider the amount of CPU, GPU, and memory you use. For instance on ptolemaeus there are 128 cores (64 effective), 8 GPUs and 512GB of memory. So if you use 1 GPU, you can use up to 16 cores and 64GB of CPU memory to evenly use the available resources.
+In a typical setting, multiple users will use the same server simultaneously. Therefore, consider the amount of CPU, GPU, and memory you use. For instance on galileo there are 128 cores (64 effective), 8 GPUs and 980GB of memory. So if you use 1 GPU, you can use up to 16 cores and 120GB of CPU memory to evenly use the available resources.
 
 Kosmos uses scheduling set by slurm. We have a description on :ref:`how to use slurm<slurm-usage-guide>`.
 
@@ -35,28 +35,22 @@ GPU nodes
 +--------------+-------------+---------------------------------+------+------+---------+
 | a100         | eudoxus     | NVIDIA A100 80GB                | 128  | 8    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | aristarchus | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
+| h100         | herakles    | NVIDIA H100 80GB                | 192  | 8    | 1470    |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | galileo     | NVIDIA RTX A6000 48GB           | 128  | 8    | 490     |
+| a6000        | aristarchus | NVIDIA RTX A6000 48GB           | 128  | 5    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| a6000        | ptolemaeus  | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
+| a6000        | galileo     | NVIDIA RTX A6000 48GB           | 128  | 8    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| p6000        | mariecurie  | NVIDIA Quadro P6000 24GB        | 40   | 4    | 122     |
+| a6000        | ptolemaeus  | NVIDIA RTX A6000 48GB           | 128  | 7    | 980     |
 +--------------+-------------+---------------------------------+------+------+---------+
 | rtx2080ti    | alanturing  | NVIDIA GeForce RTX 2080 Ti 11GB | 40   | 8    | 489     |
 +--------------+-------------+---------------------------------+------+------+---------+
 | rtx2080ti    | hamilton    | NVIDIA GeForce RTX 2080 Ti 11GB | 40   | 8    | 244     |
 +--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | carlos      | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 91      |
-+--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | plato       | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 122     |
-+--------------+-------------+---------------------------------+------+------+---------+
-| rtx2080ti_sm | schrodinger | NVIDIA GeForce RTX 2080 Ti 11GB | 24   | 2    | 91      |
-+--------------+-------------+---------------------------------+------+------+---------+
 | rtx8000      | roentgen    | NVIDIA Quadro RTX 8000 48GB     | 40   | 4    | 244     |
 +--------------+-------------+---------------------------------+------+------+---------+
 
-
+The table shows the GPUs that were in service in December 2026; broken cards are left out. ``nodestat -g`` shows the current numbers.
 
 Storage nodes
 -------------
@@ -82,14 +76,14 @@ Storage nodes
      - ±400TB
      - 40 Gbps
      - 2x Xeon Silver 4208 - 8 core / 192 GB RAM
-     - TrueNAS
+     - Ubuntu, ZFS
      - Yes, for specific folders
      - July 2022
    * - rhea
      - ±400TB
      - 40 Gbps
      - 2x Xeon Silver 4208 - 8 core / 192 GB RAM
-     - TrueNAS
+     - Ubuntu, ZFS
      - Yes, for specific folders
      - July 2022
 
@@ -110,7 +104,7 @@ CPU nodes
    * - gaia
      - 256 cpu cores
      - 490GB
-     - ±11TB
+     - ±87TB
      - 40 Gbps
      - 2023
      - CPU only node. Access through slurm
@@ -130,9 +124,9 @@ Useful command for resources
    * - ``nodestat``
      - ``-j``
      - Gives a list of the nodes and the resources they have/ that are available. Check out :ref:`nodestat-command` for more information.
-   * - ``myquota``
-     - 
-     - Gives a list of storage associated with your account and shows how much space is left
+   * - ``df``
+     - ``-h <folder>``
+     - Shows the quota of a home or project folder and how much space is left, e.g. ``df -h ~`` for your home folder
 
 Hardware or configuration errors
 ================================
