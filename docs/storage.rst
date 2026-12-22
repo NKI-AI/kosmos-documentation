@@ -138,13 +138,13 @@ To copy from the Kosmos cluster, connect to the VPN and start a job on ``gaia`` 
 
 .. code-block:: bash
 
-   rsync -azv --info=progress2 <user>@gaia:<dir_to_share> <mount_dir>/<project_folder>
+   rsync -azv --progress <user>@gaia:<dir_to_share> <mount_dir>/<project_folder>
 
 If you want to transfer from your local machine TO the cluster, you need to switch the directories in the above statement, like
 
 .. code-block:: bash
 
-   rsync -azv --info=progress2 /path/to/local/<dir_to_share> <user>@gaia:/mnt/rhea/projects/<project_name>/
+   rsync -azv --progress /path/to/local/<dir_to_share> <user>@gaia:/mnt/rhea/projects/<project_name>/
 
 **Important note**\ : All files to be rsync-ed by a user need to have permissions rights for user **at least read (for files) and executable (for folders and subdirectories)** permissions\ **.** Check `here <https://www.linode.com/docs/guides/modify-file-permissions-with-chmod/>`_ for more information on permission rights.
 
