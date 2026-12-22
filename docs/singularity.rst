@@ -2,22 +2,22 @@
 Singularity is all you need
 ===========================
 
-Although the preferred way of any student to run things on the cluster is through Anaconda environments that are well groomed and setup, with loading the correct modules using spack,
+Although the preferred way of any student to run things on the cluster is through Anaconda environments that are well groomed and setup,
 it often comes to a moment in your research career when it is impossible to run everything with the existing tools on the cluster.
 
 A sure way to get all you need is to use a container. However, docker is not suited for cluster environments, as it gives too much access to the users and risks create
-a massive caos. Therefore, the cluster allows for Singularity to be used instead.
+a massive chaos. Therefore, the cluster allows for Singularity to be used instead. It is now called Apptainer; the ``singularity`` command still works.
 
-Containers are an incredible resoruce that basically allows you to have your own operating system on top of the hardware provided by the cluster. Everything from 
+Containers are an incredible resource that basically allows you to have your own operating system on top of the hardware provided by the cluster. Everything from 
 drivers to software can be used, without any worry about sudo rights or too much cleanliness because you are the only one using that container, and once you close it, 
 it can do no harm to the rest of the cluster.
 
 There are several ways to use singularity. One of these is to also just take your Docker image and convert it. However, I found that this created some bugs and it is a VERY VERY slow process
 that I would rather avoid.
 
-Instead, you ca  build your singularity image from scratch, and it's just as easy as using a Docker image. 
+Instead, you can build your singularity image from scratch, and it's just as easy as using a Docker image. 
 
-First install Singularity on your own machine, you will need `sudo` rights to build your Singularity image. Follow very carefully the steps at the following link (think step=by-step): https://docs.sylabs.io/guides/3.0/user-guide/installation.html .
+First install Singularity on your own machine, you will need `sudo` rights to build your Singularity image. Follow very carefully the steps at the following link (think step-by-step): https://docs.sylabs.io/guides/3.0/user-guide/installation.html .
 
 In order to build a Singularity image you will need a Singularity definition file.
 Here is one of these files, which builds on top of nvidia CUDA docker using CUDA 11.6.2 and CUDNN 8 on a Ubuntu 20.04:
@@ -35,7 +35,7 @@ This indicates that it should go to the docker hub and pull the container with t
 .. code-block:: bash
 
    %labels  
-      MANTAINER Nikita Moriakov, Samuele Papa
+      MAINTAINER Nikita Moriakov, Samuele Papa
 
 
 These are the people that maintain this singularity definition file, always useful to have but not essential for the thing to run.

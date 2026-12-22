@@ -26,17 +26,13 @@ Before you start your training job, it's crucial to copy your training data to t
 disks on the GPU node you'll be using. This ensures that data is readily accessible to the GPU,
 reducing data transfer overhead and enhancing training performance.
 
-    - **Step 1**: Copy your training data to the scratch disk using `rsync`:
+Copy your training data to a folder of its own on the scratch disk using ``rsync``:
 
-      ```
-      rsync -avv --info=progress2 --delete <SOURCE> $SCRATCH
-      ```
+.. code-block:: bash
 
-      or
+   rsync -avv --info=progress2 --delete <SOURCE>/ $SCRATCH/<dataset_name>/
 
-      ```
-      rsync -avv --info=progress2 --delete <SOURCE> /processing/<username>/
-      ```
+``$SCRATCH`` is ``/processing/<username>``. ``--delete`` removes everything in the target folder that is not in the source, so never use ``$SCRATCH`` itself as the target: that can delete all your other data there.
 
 
 2. Training Process
@@ -44,27 +40,21 @@ reducing data transfer overhead and enhancing training performance.
 
 When setting up your training job, it's recommended to "train from scratch" using the local data on the scratch disk, rather than "training from network." Training from the network can lead to slower training times and increased network traffic, which can affect other users on the cluster.
 
-    - **Training from Scratch**: Use the data available on the local scratch disk to train your machine learning models. This approach is faster and more efficient.
+**Training from Scratch**: Use the data available on the local scratch disk to train your machine learning models. This approach is faster and more efficient.
 
-      Example command for training from scratch:
+Example command for training from scratch:
 
-      ```
-      python train.py --data $SCRATCH/training_data
-      ```
+.. code-block:: bash
 
-      or
+   python train.py --data $SCRATCH/<dataset_name>
 
-      ```
-      python train.py --data /processing/<username>/training_data
-      ```
+**Training from Network**: **Avoid** this method if possible, as it can be slow and may negatively impact cluster performance.
 
-    - **Training from Network**: **Avoid** this method if possible, as it can be slow and may negatively impact cluster performance.
+Example command for training from network:
 
-      Example command for training from network:
+.. code-block:: bash
 
-      ```
-      python train.py --data /path/to/your/network/data
-      ```
+   python train.py --data /path/to/your/network/data
 
 We urge everybody to ensure they have near-optimal GPU utilization (near 100%) on the A6000 and A100 GPUs. If you cannot
 get your code optimized to achieve this, please use an RTX node instead. Note that if you want to debug with 48GB of

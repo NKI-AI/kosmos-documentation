@@ -27,35 +27,17 @@ This creates a configuration for pycharm so that it knows where to upload the co
 #. Go to Tools -> Deployment -> Configuration, and click the + button to create a new configuration (SFTP). Enter some name (``rhpc-gaia`` in this case, it’s not important).
 #. Choose the ``gaia`` SSH configuration that you made earlier. Test the connection, this should work fine [#]_. You can autodetect the root path, which it’ll set to your home directory.
 #. Check the ``rsync`` option if that works for you, apparently this is troublesome on Windows, but it’s super nice if you can use it.
-#. Configure path mappings in the “Mappings” tab. The local path should point to your local project root, the deployment path should be the relative path to the folder your project should sync to (relative to the rooth path you specified earlier). In this case, the deployment path is simply ``pycharm-sync/<project-name>``. We don’t use the web path.
+#. Configure path mappings in the “Mappings” tab. The local path should point to your local project root, the deployment path should be the relative path to the folder your project should sync to (relative to the root path you specified earlier). In this case, the deployment path is simply ``pycharm-sync/<project-name>``. We don’t use the web path.
 #. Now set this configuration as the default by clicking the check mark ✓ in the top left. PyCharm is a little stubborn here so you may need to do so again later on.
 #. If it isn’t already enabled, make sure to set the project to “automatic upload”.
 #. Upload the project. You can either do this through Tools -> Deployment -> Upload to ``rhpc-gaia``, or right click the root project folder in the project explorer and go to the deployment context menu.
 #. Check whether all files made it to your filesystem on the rhpc cluster properly (after upload has completed).
 
-.. [#] In case it doesn't your SSH is most likely not up to date, which happens most likely with pre-installed version on NKI-Windows systems. Should be fixed after the following steps
-
-   #. Download and install the most recent version of SSH: https://github.com/PowerShell/Win32-OpenSSH/releases
-   #. Change the Proxycommand for rhpc-gaia to use the newer SSH install:
-
-.. code-block:: java
-
-   Host rhpc
-     User <username>
-     HostName rhpc.nki.nl
-     ServerAliveInterval 60
-     ForwardAgent yes
-     Compression yes
-     ForwardX11 yes
-
-   Host rhpc-gaia
-     Hostname gaia
-     User <username>
-     ProxyCommand <path/to/new/install>/ssh.exe -W %h:%p rhpc
+.. [#] In case it doesn't, check that the VPN is on and that you have a job running on that node (see :doc:`connecting`). Otherwise your SSH is most likely not up to date, which happens mostly with the pre-installed version on NKI-Windows systems. You can download the most recent version here: https://github.com/PowerShell/Win32-OpenSSH/releases
 
 
-Remote interpeter
-^^^^^^^^^^^^^^^^^
+Remote interpreter
+^^^^^^^^^^^^^^^^^^
 
 You'll need to add separate interpreters for every node that you want to use, for every project individually (assuming that you have different environments for different projects, which you probably should).
 
@@ -86,7 +68,7 @@ In the path mapping, specify that the local project root should be mapped to the
 
     ``/Users/joren/Code/<project-name> = /home/j.brunekreef/pycharm-sync/<project-name>``
 
-All done! When connecting to you desired node, don't forgot to request a job for that node (``gaia`` in this example) by ssh-ing into kosmos via your terminal and doing the job request. 
+All done! When connecting to your desired node, don't forget to request a job for that node (``gaia`` in this example) by ssh-ing into kosmos via your terminal and doing the job request. 
 
 ----------------------------------
 Visual Studio Code and the Cluster
@@ -105,7 +87,7 @@ Setting up the Remote-SSH Extension
 
 Now that we have downloaded the extension, we can set up our connection to RHPC. Connections can be added manually, but the extension also includes the option to load your ssh ``config`` file, allowing you to immediately add all necessary connections. Navigate to the Remote-SSH extension, either via the remote window-button, or via the command palette and select ``Remote-SSH: Open SSH Configuration File...``. You will now be prompted for the location of your config file, which by default (on Linux) is ``~/.ssh/config``. The config file should now successfully be loaded and from now on, a list of all host connections will appear when you select ``Remote-SSH: Connect to Host...`` from the Command Palette. 
 
-Connections can also be added manually. For this, select ``Remote-SSH: Add New SSH Host...`` from the command palette. Next, input the command that you would usually use to connect to the cluster, i.e. ``ssh rhpc-gaia`` and the ``config`` file when prompted. Your host will now show up in the possible connections list. 
+Connections can also be added manually. For this, select ``Remote-SSH: Add New SSH Host...`` from the command palette. Next, input the command that you would usually use to connect to the cluster, i.e. ``ssh gaia`` and the ``config`` file when prompted. Your host will now show up in the possible connections list. 
 
 Connecting to the Cluster via the Remote-SSH Extension
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -4,6 +4,10 @@
 Spack usage guide
 =================
 
+.. warning::
+
+   Spack is no longer installed on the cluster (December 2026), so the commands on this page do not work. See :ref:`installed-software` for what to use instead.
+
 .. contents::
 
 In order to use the compute nodes for training your models, start interactive sessions or use the remote debugging on pycharm, you may want to use some system libraries specific to your application. On RHPC, this is managed by a package manager called ``spack``. This article will guide you to properly load the system packages you want to use while using the compute nodes.

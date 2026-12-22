@@ -11,15 +11,16 @@ You can get access to the system by sending an e-mail to the RHPC admins (\ `rhp
 
 Here are the commands to login to the server:
 
-`https://wiki.rhpc.nki.nl/wiki/index.php/Login\_to\_RHPC <https://wiki.rhpc.nki.nl/wiki/index.php/Login_to_RHPC>`_
+`https://wiki.rhpc.nki.nl/index.php/Login_to_RHPC <https://wiki.rhpc.nki.nl/index.php/Login_to_RHPC>`_
 
 If you do this, you will be prompted to provide several passwords. First, it’s the two factors for ``rhpc.nki.nl`` `as described above <#ubuntu-nki-rhpc-ssh-passwords>`_. Then, the ``password`` is the concatenation of your set password and the 2FA code. So if your password is ``F00!b4r?`` and your 2fa code is ``123 123``\ , the password here would be ``F00!b4r?123123``.
 
 To connect to the servers with VPN
 -----------------------------------
 To connect to the server with VPN you can follow the following steps:
+
 1. Ask the rhpc-admin for a VPN certificate (\ `rhpc-admin@nki.nl <mailto:rhpc-admin@nki.nl>`_\ ). You will receive a .conf file.
-2. Download wireguard[https://www.wireguard.com/install/] and install it on your PC.
+2. Download `WireGuard <https://www.wireguard.com/install/>`_ and install it on your PC.
 3. Click on 'Import tunnel from file' and add the .conf file
 4. Activate the VPN
 5. You can now access the server by using the address ``<servername>.rhpc.nki.nl``
@@ -38,7 +39,7 @@ To connect to the servers with ssh
 
 If you are a windows user, install windows subsystem for linux (wsl) or ubuntu. If you are planning to use Pycharm remote deployment (very likely), then also set up the connection through Windows Powershell as explained below. Do not use the MobaXterm option, as this is more difficult to set up and offers less benefits like the direct ssh connection or connecting to the servers through Pycharm.
 
-For this you need to create a shh key pair.
+For this you need to create an ssh key pair.
 
 Ubuntu/WSL: Connect to rhpc
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^

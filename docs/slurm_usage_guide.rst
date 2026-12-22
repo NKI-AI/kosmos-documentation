@@ -177,7 +177,7 @@ Example using an .sh file:
     #SBATCH --other-slurm-arguments
 
     # Add your commands here
-    # spack ...
+    # source ~/miniconda3/bin/activate <env_name>
     # ...
     # python3 main.py
 
@@ -396,7 +396,7 @@ To run a deep learning job with multiple processes, use MPI:
 Running using a docker container
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This needs to be written, but currently the pyxis is supported, so go ahead and check that out.
+Docker is not available to users on the cluster, and pyxis is not installed. Use Apptainer (Singularity) instead: it can run Docker images, see :doc:`singularity`.
 
 .. _nodestat-command:
 

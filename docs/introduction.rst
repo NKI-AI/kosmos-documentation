@@ -133,45 +133,9 @@ Hardware or configuration errors
 
 If you encounter a problem which is likely due to configuration or hardware failure, you can check in the Slack channel ``#tech-hpc-cluster`` with others, or if you are sure immediately contact the admins: `rhpc-admin@nki.nl <mailto:rhpc-admin@nki.nl>`_.
 
+.. _installed-software:
+
 Installed software
 ==================
 
-We use `spack <https://spack.readthedocs.io/en/latest/>`_ for package management on RHPC. This is managed by Jonas Teuwen.
-
-Useful commands for Spack
--------------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - Command w/ Spack
-     - Command w/ Module
-     - Description
-   * - ``spack find``
-     - ``module avail``
-     - Show available packages
-   * - ``spack load <package>``
-     - ``module load <package>``
-     - Load the specified package
-
-Installed software
-------------------
-
-.. list-table::
-   :header-rows: 1
-
-   * - General name
-     - Specific installed name
-     - Description
-   * - pixman
-     - pixman@0.40.0
-     - Dependency for openslide. Previous versions are buggy
-   * - cuda
-     - cuda@11.3.0
-     - GPU communication
-   * - openslide
-     - openslide-aifo@3.4.1-nki
-     - Software to read whole-slide images.
-
-
-
+There is no central package manager on the cluster: Spack is no longer installed and there are no environment modules to load. Install the software you need in your own conda or Python virtual environment. If that is not enough, use a container: Apptainer, the new name of Singularity, is installed on the compute nodes, see :doc:`singularity`.

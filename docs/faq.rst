@@ -49,4 +49,4 @@ How to view the available qos options for my account?
 
 .. code-block:: bash
 
-   sacctmgr show assoc where user=<user.id>
+   sacctmgr show assoc where user=<user.id> format=user,account,qos%60
