@@ -17,7 +17,6 @@ Welcome to the Kosmos RHPC cluster documentation!
    storage
    requests
    slurm_usage_guide
-   spack
    snellius
    pycharm_vscode_remote
    singularity

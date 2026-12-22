@@ -133,8 +133,6 @@ Hardware or configuration errors
 
 If you encounter a problem which is likely due to configuration or hardware failure, you can check in the Slack channel ``#tech-hpc-cluster`` with others, or if you are sure immediately contact the admins: `rhpc-admin@nki.nl <mailto:rhpc-admin@nki.nl>`_.
 
-.. _installed-software:
-
 Installed software
 ==================
 
