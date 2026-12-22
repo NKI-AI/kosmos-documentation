@@ -1,6 +1,6 @@
 Task division
 ================
-This page describes tasks for RPHC administrators and the people responsible for them.
+This page describes tasks for RHPC administrators and the people responsible for them.
 
 QoS Administration
 ------------------

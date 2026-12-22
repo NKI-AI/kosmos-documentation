@@ -2,7 +2,7 @@
 Tape backup for homefolders and projects
 ========================================
 
-For homefolders snapshots are taken weekly and monthly, these snapshots are being written to tape in irregular intervals. Previous backup overview:
+Snapshots of the home folders are taken daily, weekly and monthly (see :doc:`zfs_snapshots`). They are written to tape at irregular intervals. Overview of the backups, last updated in October 2025:
 
 +---------------------+---------------------------------------------+---------------------------------------+
 | Date                | What                                        | Notes                                 |
@@ -14,7 +14,7 @@ For homefolders snapshots are taken weekly and monthly, these snapshots are bein
 | 04-10-2024          | Snapshots of homefolders and projects < 1TB | Confirmed and written to tape         |
 +---------------------+---------------------------------------------+---------------------------------------+
 
-In October 2025, a full backup of all home and project folders is / will be done by Ameer. In the future this will be the basis from which we can make incremental snapshot backups.
+The full backup of October 2025 is meant as the basis for incremental snapshot backups.
 
 The process of creating tape backups is as follows:
 
@@ -23,7 +23,7 @@ The process of creating tape backups is as follows:
 2. Ask Ameer to which location the data should be written. Ameer will typically
    make a mounted folder available on the system.
 
-3. If written to the folder mention to Ameer and he will write the data to tape.
+3. Once the data is in that folder, tell Ameer, who will write it to tape.
 
 4. Verify with Ameer that the data has been written to tape.
 

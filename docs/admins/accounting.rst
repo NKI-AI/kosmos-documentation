@@ -57,7 +57,7 @@ Show which qos a user currently belongs to:
 
 .. code-block:: text
 
-   sacctmgr show assoc where user=<username> format=user,qos
+   sacctmgr show assoc where user=<username> format=user,account,qos%60
 
 Now we can add users to the new account. Even if the user already exists in an older
 account, we create first a new account by
@@ -86,7 +86,7 @@ Partition QoS
 =============
 
 If we want to limit access to a particular partition we can proceed as follows.
-Add to the partition you want to limit in the slurm.conf: AllowQos=your_qos . Then only users which have 
+Add to the partition you want to limit in the slurm.conf: AllowQos=your_qos (``slurm.conf`` is made by Ansible, see :doc:`useful_commands`). Then only users which have 
 access to this qos can submit to this partition.
 
 Then the approach is as described above: make new account, make new qos, set the new qos to the new account, add users which you want to be able to submit on this
@@ -94,7 +94,9 @@ partition to the new assoc w/ its qos:
 
 .. code-block:: text
 
-   sudo sacctmgr modify user where name=username account=[radiology,aifo,mann] set qos=[rtx_qos,a6000_qos,four_a6000_qos,a100_qos,four_a100_qos] 
+   sudo sacctmgr modify user where name=<username> account=<radiology, aifo or mann> set qos+=four_a6000_qos
+
+``qos+=`` adds a QoS and ``qos-=`` takes it away again. ``set qos=`` without the plus replaces the whole list, so the user loses every QoS that you leave out, also ``cpu_qos``.
 
 Group limits
 ============

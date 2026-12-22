@@ -2,52 +2,23 @@
 Mounting drives
 ===============
 
-Mount /processing drive to the login node
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Mount /processing drives on gaia
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Procedure to add /processing of <server_name> to /mnt/processing/<server_name>, so it can be accessed from the login node. 
+The ``/processing`` disk of each GPU node is mounted on ``gaia`` at ``/mnt/processing/<server_name>``. This is set up by Ansible from the ``kosmos-cluster`` repository, so do not edit ``/etc/exports`` or ``/etc/fstab`` by hand.
 
-.. code-block:: bash
-
-    ssh rhpc-<server_name>
-    sudo nano /etc/exports
-
-To give permission to access the /processing, we have to add to /etc/exports the following text: 
-
-``/processing eratosthenes(rw,sync,no_subtree_check)``. 
-
-To export the new file run:
-
-.. code-block:: bash
-    
-    sudo exportfs -rav
-
-Next, we have to access the login node to add the mount
+To add a node, list it under ``[scratch-node]`` in ``config/inventory`` and run:
 
 .. code-block:: bash
 
-    ssh rhpc-eratosthenes
-    mkdir /mnt/processing/<server_name>
-    sudo nano /etc/fstab
-    
-Here we have to add the following just above # BEGIN ANSIBLE MANAGED JOB
+    ansible-playbook -K playbooks/slurm-cluster/mount_scratch_disks.yml
 
-.. code-block:: bash
-
-    <server_name>:/processing
-    /mnt/processing/<server_name>
-    nfs rsize=524288,wsize=524288,timeo=30,intr
-
-Subsequently mount the drive.
-
-.. code-block:: bash
-
-    sudo mount -a
+This exports ``/processing`` on the GPU nodes and mounts it on gaia.
 
 Mount network drive
 ^^^^^^^^^^^^^^^^^^^
-To mount a network drive use:
+To mount a network drive in WSL on a Windows PC use:
 
 .. code-block:: bash
 
-    sudo mount -t drvgs Z: image-group-teuwen/
+    sudo mount -t drvfs Z: image-group-teuwen/

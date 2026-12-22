@@ -12,7 +12,7 @@ All project folders and home folders on Rhea live in the ZFS pool named ``projec
 - ``project-pool`` (ZFS root filesystem)
 
   - ``network_homes`` (ZFS child filesystem): stores all the home folders + their snapshots (children of ``network_homes``)
-  - ``projects`` (ZFS child filesystem): stores all the project folders (children of ``projects``
+  - ``projects`` (ZFS child filesystem): stores all the project folders (children of ``projects``)
   - ...
 
 Existing filesystems can be listed with:
@@ -36,7 +36,7 @@ This runs ``/usr/bin/create-home``, which creates the user's home filesystem and
 
 Home folder quotas and snapshots
 --------------------------------
-The live files of the user may occupy up to 150 GiB (quota), while the live filesystem and its snapshots may together occupy up to 300 GiB (refquota). These snapshots can help recover files that a user accidentally changes or deletes.
+The live files of the user may occupy up to 150 GiB (``refquota``), while the live filesystem and its snapshots may together occupy up to 300 GiB (``quota``). These snapshots can help recover files that a user accidentally changes or deletes.
 
 - ``refquota=150G``: the user's live files may occupy up to 150 GiB.
 - ``quota=300G``: the live filesystem **and** its snapshots together may occupy up to 300 GiB.
@@ -146,7 +146,7 @@ To preview the operation without deleting anything, first do a dry run (``-n``) 
 
 .. code-block:: bash
 
-    sudo zfs destroy <path to snapshot>
+    sudo zfs destroy -nv <path to snapshot>
 
 Example:
 
@@ -161,4 +161,4 @@ Example:
 Project folders
 ===============
 
-Project folders do **not** have snapshots.
+Project folders do **not** have snapshots by default.

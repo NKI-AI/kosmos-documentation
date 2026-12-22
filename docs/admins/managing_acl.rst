@@ -2,7 +2,7 @@
 Creating and managing storage (home, project, and data)
 =======================================================
 
-This guide provides instructions to **create, manage, and control access** to storage directories across ``/home``, ``/projects``, and ``/data`` using the provided admin scripts.
+This guide provides instructions to **create, manage, and control access** to storage directories across ``/home``, ``/mnt/rhea/projects``, and ``/data`` using the provided admin scripts.
 
 Each script handles both **directory structure setup** and **access permissions using ACLs**, ensuring compliance with RHPC data management policies. All scripts use a centralized ACL management system for consistency and reliability.
 
@@ -15,7 +15,7 @@ Use the correct node depending on the type of storage:
 - **Run on rhea** for:
 
   - Home directories (``/home``)
-  - Project directories (``/projects``)
+  - Project directories (``/mnt/rhea/projects``)
   - ACL modifications for home or project folders
 
 - **Run on kronos** for:
@@ -151,6 +151,10 @@ To create a new data directory with the appropriate permissions and ACLs, use:
 ::
 
     create-data-dir -u username -g {radiology|aiforoncology|nkiai} -d directoryname [OPTIONS]
+
+.. warning::
+
+   ``/data-pool/groups/public`` is no longer mounted on the cluster: public datasets are now in ``/data-pool/data_public``. Check with ``create-data-dir --help`` where the script puts a public dataset before you use ``-p``.
 
 **Options:**
 
