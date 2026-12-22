@@ -14,3 +14,4 @@ Kosmos for administrators (root users)
    task_division
    managing_acl
    patch_monday
+   tape_backups
