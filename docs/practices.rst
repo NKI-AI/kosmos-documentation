@@ -13,8 +13,8 @@ This page outlines recommended procedures for handling data and setting up your 
 
 Each machine in the cluster is equipped with fast SSD storage in RAID-6, mounted in `/processing/`. The `/processing/`
 directory is the scratch disk, which is local to the machine.
-When you log in, `/processing/<username>` is created with permissions set to 700, meaning that no other
-regular users can read your data. You can reference this directory using the environment variable `$SCRATCH`,
+When your job starts, `/processing/<username>` is created with permissions set to 700, meaning that no other
+regular users can read your data. Inside a job you can reference this directory using the environment variable `$SCRATCH`,
 eliminating the need to hardcode paths.
 
 However, please note that the `/processing/` disk may be periodically wiped (oldest files first) if it starts to get full.
@@ -86,7 +86,7 @@ Following these best practices ensures efficient use of cluster resources and a 
 
 Remember to clean up any temporary data or files when your job is finished to keep the scratch disks available for others. Avoid storing important training artifacts on the `/processing/` drive, as these can be deleted without warning. Use project data folders for persistent storage.
 
-The processing folders of the GPU nodes are mounted on kosmos/gaia in `/mnt/processing/<hostname>`, so you can inspect the folders without needing to schedule a job on a compute node.
+The processing folders of the GPU nodes are mounted on gaia in `/mnt/processing/<hostname>`, so you can inspect the folders without needing to schedule a job on a compute node.
 
 Conclusion
 -----------

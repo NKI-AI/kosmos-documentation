@@ -56,7 +56,9 @@ These locations support the active development and execution of research project
 
 **Location**:
 
-    ``/projects/<project_name>``
+    ``/mnt/rhea/projects/<project_name>``
+
+The old path ``/projects/<project_name>`` is a temporary link to this folder and will be removed, so use the new path in your scripts.
 
 **Folder setup**:
 Project folders are created upon request and, by default, are accessible only to the requesting user. The folder owner is responsible for managing access for additional users. If multiple users will be collaborating, refer to the *Managing Data Access* section for guidance on setting correct permissions.
@@ -79,8 +81,8 @@ To request a new project folder, post in the Slack channel ``#tech-kosmos-reques
     - Input files like CSVs, JSON configs, and annotations tied to the project
     - Output logs, model checkpoints, and performance metrics
 
-**Use of ``_data`` folder**:
-If your project involves large project-specific datasets or generates substantial intermediate data, request a dedicated ``_data`` folder (e.g., ``/projects/<project_name>_data``) to keep it separate from your code and configuration files:
+**Use of a _data folder**:
+If your project involves large project-specific datasets or generates substantial intermediate data, request a dedicated ``_data`` folder (e.g., ``/mnt/rhea/projects/<project_name>_data``) to keep it separate from your code and configuration files:
 
 ::
 
@@ -91,7 +93,7 @@ If your project involves large project-specific datasets or generates substantia
 This folder is for **project-specific data only** — data tailored to or generated for your project and not intended for general reuse. Examples include:
 
     - nnUNet-style configurations and splits specific to this project
-    - Project-specific modified versions of datasets from ``/data``
+    - Project-specific modified versions of datasets from the data folders
     - Intermediate data created during preprocessing or transformation steps that take too long to regenerate
 
 This separation helps monitor storage usage and simplify cleanup. Ensure your project folder contains the pipeline or scripts required to regenerate the contents of the ``_data`` folder.
@@ -120,17 +122,22 @@ Datasets may be public or private:
 - **Public datasets** are open-access and available to all users. These typically come from public repositories or open collaborations.
 - **Private datasets** are access-limited to specific users or groups and may include in-house or licensed data.
 
-Private datasets must be stored under the group directory associated with the dataset owner's primary group. The dataset owner is responsible for maintaining up-to-date permissions. Refer to the *Managing Data Access* section for more information.
+Private datasets are stored in ``data_private``. A few are in the directory of the owner's group, ``/data/groups/<group>``. The dataset owner is responsible for maintaining up-to-date permissions. Refer to the *Managing Data Access* section for more information.
 
 **Location**:
 
     - Public datasets:
-        ``/data/groups/public/archive/<dataset_name>/``
-        ``/data/groups/public/derived/<dataset_name>/``
+
+      - ``/mnt/kronos/data_public/<dataset_name>/``
+      - ``/mnt/rhea/data_public/<dataset_name>/``
 
     - Private datasets:
-        ``/data/groups/<group>/archive/<dataset_name>/``
-        ``/data/groups/<group>/derived/<dataset_name>/``
+
+      - ``/mnt/kronos/data_private/<dataset_name>/``
+      - ``/mnt/rhea/data_private/<dataset_name>/``
+      - ``/data/groups/<group>/archive/<dataset_name>/`` and ``/data/groups/<group>/derived/<dataset_name>/``
+
+In ``data_public`` and ``data_private`` the ``archive/`` level is left out: the original data is directly in the dataset folder, with ``derived/`` as a subfolder of it.
 
 **Folder setup**:
 Data folders are created upon request via the ``#tech-kosmos-requests`` Slack channel. Public folders are accessible to all users. Private folders are restricted to authorized users as defined by the dataset owner.
@@ -153,7 +160,8 @@ The ``archive/`` directory stores the raw, unaltered form of a dataset — exact
 
 **Locations**:
 
-    - ``/data/groups/public/archive/<dataset_name>``
+    - ``/mnt/kronos/data_public/<dataset_name>`` or ``/mnt/rhea/data_public/<dataset_name>``
+    - ``/mnt/kronos/data_private/<dataset_name>`` or ``/mnt/rhea/data_private/<dataset_name>``
     - ``/data/groups/<group>/archive/<dataset_name>``
 
 **Guidelines**:
@@ -181,7 +189,7 @@ The ``derived/`` directory contains cleaned, reformatted, or annotated versions 
 
 **Locations**:
 
-    - ``/data/groups/public/derived/<dataset_name>/<subfolder>``
+    - ``/mnt/kronos/data_public/<dataset_name>/derived/<subfolder>`` or ``/mnt/rhea/data_public/<dataset_name>/derived/<subfolder>``
     - ``/data/groups/<group>/derived/<dataset_name>/<subfolder>``
 
 **Guidelines**:
@@ -244,7 +252,7 @@ To request an ACL update, post the following in ``#tech-kosmos-requests``:
 
 ::
 
-    Request: ACL update for /data/groups/<group>/<dataset_name> or /projects/<project_name>
+    Request: ACL update for /mnt/<kronos or rhea>/data_private/<dataset_name> or /mnt/rhea/projects/<project_name>
     Add users (optional): <user1>:<permissions>, <user2>:<permissions>, ...
     Remove users (optional): <user3>:<permissions>, <user4>:<permissions>, ...
 

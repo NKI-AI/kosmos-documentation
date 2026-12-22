@@ -7,7 +7,7 @@ Kosmos requests
 Project folders
 ---------------
 
-You can request a project folder in ``/projects`` with a default storage quota of 100G. If you expect that your project will require more than 100G of storage, you can apply for larger quota, in which case you will need to provide a short explanation. Typically, this should include a back-of-the-envelope calculation demonstrating why you expect that 100G is insufficient. Non-specific reasons like "to store checkpoints" are not enough: explain how large you expect individual checkpoints to be and why you need to store x amount of checkpoints. You probably need fewer than you think.
+You can request a project folder in ``/mnt/rhea/projects`` with a default storage quota of 100G. If you expect that your project will require more than 100G of storage, you can apply for larger quota, in which case you will need to provide a short explanation. Typically, this should include a back-of-the-envelope calculation demonstrating why you expect that 100G is insufficient. Non-specific reasons like "to store checkpoints" are not enough: explain how large you expect individual checkpoints to be and why you need to store x amount of checkpoints. You probably need fewer than you think.
 
 Please use the following template and post it in the ``#tech-kosmos-requests`` channel. 
 

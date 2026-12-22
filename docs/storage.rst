@@ -27,16 +27,19 @@ Data storage
      - Daily incremental 
      - Only within NKI network
      - Cannot be used to directly load data for training models   
-   * - /data
+   * - | /mnt/kronos/data_public
+       | /mnt/kronos/data_private
+       | /mnt/rhea/data_public
+       | /mnt/rhea/data_private
      - ±300TB
      - Slack
      - No. Will be backed up on tapes (slow) in the future.
      - Only within RHPC network (rhpc.nki.nl)
      - Contains static data for training models
-   * - /projects
+   * - /mnt/rhea/projects
      - ±350TB
      - Slack
-     - No snapshots.
+     - No snapshots by default.
      - Only within RHPC network (rhpc.nki.nl)
      - Contains project-specific data
    * - /home/<user>
@@ -45,13 +48,8 @@ Data storage
      - Snapshots only (not a backup).
      - Only within RHPC network (rhpc.nki.nl)
      - Contains user-specific data
-   * - Surf Lisa storage
-     - 50TB
-     - rhpc-admin@nki.nl
-     - No
-     - Only within Surf’s network
-     - This is shared with several groups - ACL possible
 
+Our group also has storage on the national Snellius cluster, see :ref:`shared-storage`.
 
 Requesting access for ``I:\group Teuwen``\ :
 --------------------------------------------
@@ -134,28 +132,26 @@ Copying data from another server to the image-storage drive can be as simple as:
 
    rsync --progress -cav <user>@<server_url>:<dir_to_share> <mount_dir>/<project_folder>/
 
-where **\ :raw-html-m2r:`<user>`\ ** is the user name of the server and **<server_url>** is the is something like `\ *login-gpu.lisa.surfsara.nl* <http://login-gpu.lisa.surfsara.nl>`_\ _, **<dir_to_share>** is the directory to be shared and **<project_folder>** is a subdirectory for the project in the image-storage drive under the Group Teuwen folder.
+where **<user>** is the user name on that server, **<server_url>** is its address, something like ``snellius.surf.nl``, **<dir_to_share>** is the directory to be shared and **<project_folder>** is a subdirectory for the project in the image-storage drive under the Group Teuwen folder.
 
-If transferring from using tunneled ssh connection (e.g.: ssh to rhpc and then to wallace on rhpc) then this command works:
-
-.. code-block:: bash
-
-   rsync -azv -e 'ssh -A -J <user>@rhpc.nki.nl' --info=progress2 \
-    <user>@rhpc-wallace:<dir_to_share> <mount_dir>/<project_folder>
-
-Note that if you want to transfer from e.g. Lisa or your local machine TO the NKI server, you need to switch the directories in the above statement, like
+To copy from the Kosmos cluster, connect to the VPN and start a job on ``gaia`` first (see :doc:`connecting`). Copy through ``gaia`` and not through ``kosmos``, because the login node is not meant for large transfers:
 
 .. code-block:: bash
 
-   rsync -azv -e 'ssh -A -J <user>@rhpc.nki.nl' --info=progress2 \
-    /path/to/local/<dir_to_share> <user>@rhpc-wallace:<mount_dir>/<project_folder>
+   rsync -azv --info=progress2 <user>@gaia:<dir_to_share> <mount_dir>/<project_folder>
+
+If you want to transfer from your local machine TO the cluster, you need to switch the directories in the above statement, like
+
+.. code-block:: bash
+
+   rsync -azv --info=progress2 /path/to/local/<dir_to_share> <user>@gaia:/mnt/rhea/projects/<project_name>/
 
 **Important note**\ : All files to be rsync-ed by a user need to have permissions rights for user **at least read (for files) and executable (for folders and subdirectories)** permissions\ **.** Check `here <https://www.linode.com/docs/guides/modify-file-permissions-with-chmod/>`_ for more information on permission rights.
 
 Sharing large files with externals
 ----------------------------------
 
-A secure way to share large files is provided by Surf: `https://www.surf.nl/en/surfdrive-store-and-share-your-files-securely-in-the-cloud <https://www.surf.nl/en/surfdrive-store-and-share-your-files-securely-in-the-cloud>`_
+A secure way to share large files is provided by Surf: `https://www.surf.nl/en/services/storage-data-management/surfdrive <https://www.surf.nl/en/services/storage-data-management/surfdrive>`_
 
 Transferring files from surf filesender using the command line
 --------------------------------------------------------------

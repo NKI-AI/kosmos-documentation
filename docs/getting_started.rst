@@ -32,9 +32,9 @@ The term "computationally intensive" lacks a precise definition, but users are e
 Understanding Local vs. Network Storage
 ---------------------------------------
 
-On the Kosmos cluster, each user has a personal home folder with a 300GB quota, part of the network storage. This home folder remains consistent across all nodes, meaning its contents are the same regardless of the node you're logged into, achieved by mounting the folders from a networked machine.
+On the Kosmos cluster, each user has a personal home folder with a 150GB quota, part of the network storage. This home folder remains consistent across all nodes, meaning its contents are the same regardless of the node you're logged into, achieved by mounting the folders from a networked machine.
 
-The cluster also provides shared network storage locations: `/data` for large, commonly used datasets, and `/projects` for storing and accessing files specific to collaborative projects.
+The cluster also provides shared network storage locations: ``/mnt/kronos/data_public`` and ``/mnt/rhea/data_public`` for large, commonly used datasets, and ``/mnt/rhea/projects`` for storing and accessing files specific to collaborative projects.
 
 In contrast to network storage, compute nodes on the Kosmos cluster are equipped with "scratch disks" located at `/processing/<username>`. These scratch disks are examples of local storage and are ideal for tasks with heavy data throughput, such as training deep learning models where the same data is repeatedly loaded. Utilizing these scratch disks for such intensive tasks is crucial because relying on network storage for this purpose can overwhelm the network bandwidth, leading to slower performance across all servers for all users. Therefore, it's recommended to use local scratch disks for high-performance computing tasks to maintain optimal network and system efficiency. We refer to :ref:`Cluster best practices<practices>` for a more detailed discussion on when to use local or network storage.
 
