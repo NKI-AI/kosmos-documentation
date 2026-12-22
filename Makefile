@@ -35,7 +35,10 @@ docs: clean ## generate Sphinx HTML documentation, including API docs
 viewdocs:
 	$(BROWSER) kosmos/index.html
 
+# The web server has to be able to read the files. New files in a project folder on
+# the cluster are only readable for the owner and the group.
 uploaddocs: docs # Compile the docs
+	chmod -R u=rwX,go=rX kosmos
 	rsync -avh kosmos/* docs@aiforoncology.nl:/var/www/html/docs/kosmos --delete
 
 servedocs: docs ## compile the docs watching for changes
