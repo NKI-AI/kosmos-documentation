@@ -44,7 +44,16 @@ A push to GitHub does not change the website. To publish the documentation, run:
 make uploaddocs
 ```
 
-This builds the documentation and replaces what is on the website. You need ssh access to `docs@aiforoncology.nl` for this. The version number shown on the website is `release` in `docs/conf.py`.
+This builds the documentation and replaces what is on the website. The version number shown on the website is `release` in `docs/conf.py`.
+
+You need ssh access to the `docs` account on the web server. `aiforoncology.nl` itself points to Cloudflare, which does not pass on ssh, so a connection to that name times out. Ask the cluster admins to add your public key and to give you the address of the web server, and put that address in your `~/.ssh/config`:
+
+```
+Host aiforoncology.nl
+    HostName <address of the web server>
+```
+
+The upload does not remove an old page at the top level of the website. After removing such a page from the documentation, delete its `.html` file on the server by hand, in `/var/www/html/docs/kosmos`.
 
 ## Viewing the Documentation
 
